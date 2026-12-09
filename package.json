@@ -1,0 +1,57 @@
+{
+  "name": "eu-einvoice-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.velagridlabs/eu-einvoice-mcp",
+  "description": "MCP server for EU e-invoice validation: EN 16931 UBL/CII, XRechnung, ZUGFeRD, Factur-X, KSeF, Facturae and Veri*factu.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "e-invoice",
+    "einvoicing",
+    "en16931",
+    "xrechnung",
+    "zugferd",
+    "factur-x",
+    "ksef",
+    "facturae",
+    "verifactu",
+    "peppol",
+    "ubl",
+    "cii"
+  ],
+  "license": "MIT",
+  "author": "VelaGrid Labs",
+  "homepage": "https://einvoice.velagridlabs.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/velagridlabs/eu-einvoice-mcp.git"
+  },
+  "bugs": "https://github.com/velagridlabs/eu-einvoice-mcp/issues",
+  "type": "module",
+  "bin": {
+    "eu-einvoice-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/index.js',0o755)\"",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "node -e \"require('node:fs').rmSync('dist-test',{recursive:true,force:true})\" && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "test:live": "npm run build && node scripts/live-smoke.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3"
+  }
+}

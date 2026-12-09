@@ -1,0 +1,33 @@
+# Smithery container config (stdio). Builds from the Dockerfile in this repository.
+runtime: container
+build:
+  dockerfile: Dockerfile
+  dockerBuildPath: .
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      einvoiceApiKey:
+        type: string
+        title: E-invoice API key
+        description: Optional. Sent as the X-API-Key header.
+      einvoiceApiBaseUrl:
+        type: string
+        title: API base URL
+        default: https://einvoice.velagridlabs.com/api/v1
+      einvoiceTimeoutMs:
+        type: integer
+        title: Request timeout (ms)
+        default: 15000
+        minimum: 1000
+        maximum: 60000
+  commandFunction: |-
+    (config) => {
+      const env = {};
+      if (config.einvoiceApiKey) env.EINVOICE_API_KEY = config.einvoiceApiKey;
+      if (config.einvoiceApiBaseUrl) env.EINVOICE_API_BASE_URL = config.einvoiceApiBaseUrl;
+      if (config.einvoiceTimeoutMs) env.EINVOICE_TIMEOUT_MS = String(config.einvoiceTimeoutMs);
+      return { command: 'node', args: ['/app/dist/index.js'], env };
+    }
+  exampleConfig: {}
