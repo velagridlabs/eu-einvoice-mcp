@@ -1,11 +1,8 @@
 # eu-einvoice-mcp
 
-Open-source MCP server for the EU e-Invoice Validator by VelaGrid Labs (<https://einvoice.velagridlabs.com>).
+Open-source MCP server for EuroInvoice Shield by VelaGrid Labs (<https://einvoice.velagridlabs.com>).
 
-It gives AI finance, ERP and coding agents (Claude, Cursor and any other MCP client) three tools to
-check European e-invoices: validate an XML invoice against EN 16931 and national rules, detect which
-e-invoice format a document uses, and explain any validation rule with fix guidance and examples.
-It is a thin stdio wrapper around the public validator REST API. All three tools only read data.
+Connect Claude, Cursor, and autonomous finance/ERP agents to EuroInvoice Shield's hosted deterministic European e-invoice validation engine in 30 seconds: validate XML invoices against EN 16931 and national rules, detect which e-invoice profile a document uses, and explain any rule with fix guidance and broken/fixed examples. Grounded in deterministic EN 16931 and national compliance specifications for auditable verdicts with zero LLM hallucinations and zero validation infrastructure to maintain. All three tools are read-only.
 
 Validation results are an automated aid. They do not replace the official schematron/XSD artefacts
 of each national authority or tax advice. Test invoices with your receiving platform before go-live.
