@@ -135,7 +135,7 @@ test("detect_einvoice_profile is offline by default", async (t) => {
   assert.equal(data.local.confidence, "high");
   assert.equal(data.local.mandate.country, "PL");
   assert.equal(data.remote, undefined);
-  assert.ok(result.text[0]?.startsWith("## Detected: KSeF FA(2) · Poland (ksef) · confidence high"));
+  assert.ok(result.text[0]?.startsWith("## Detected: KSeF FA(2)/FA(3) · Poland (ksef) · confidence high"));
   assert.ok(result.text[0]?.includes("Mandate (PL)"));
 });
 

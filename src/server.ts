@@ -68,7 +68,7 @@ export function createServer(client: EInvoiceClient): McpServer {
       description:
         "Validate an EU e-invoice XML document against EN 16931 business rules, decimal VAT/total " +
         "math, identifier checksums (IBAN, VAT ID, NIP, NIF) and national profile rules (XRechnung, " +
-        "ZUGFeRD, Factur-X, KSeF FA(2), Facturae, Veri*factu). Returns PASS/FAIL, a 0-100 score, the " +
+        "ZUGFeRD, Factur-X, KSeF FA(2)/FA(3), Facturae, Veri*factu). Returns PASS/FAIL, a 0-100 score, the " +
         "detected profile, invoice metadata and every error/warning with rule ID, business term, " +
         "expected vs actual values and fix guidance. The XML is sent to the configured validator API.",
       inputSchema: {
@@ -101,7 +101,7 @@ export function createServer(client: EInvoiceClient): McpServer {
       description:
         "Identify which EU e-invoice format an XML document uses, offline and instantly: UBL 2.1 or " +
         "UN/CEFACT CII EN 16931, German XRechnung 3.0, ZUGFeRD 2.x, French Factur-X, Polish KSeF " +
-        "FA(2), Spanish Facturae 3.2.x or Veri*factu. Returns the profile key (usable as the " +
+        "FA(2)/FA(3), Spanish Facturae 3.2.x or Veri*factu. Returns the profile key (usable as the " +
         "validate_einvoice_xml profile), syntax, confidence, matched signals (root namespace, " +
         "CustomizationID / guideline ID) and the national mandate it serves. Set verify_remote to " +
         "also confirm with the server-side detector.",

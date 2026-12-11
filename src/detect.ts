@@ -37,7 +37,7 @@ export const PROFILE_LABELS: Record<ProfileKey, string> = {
   xrechnung: "XRechnung 3.0 (UBL or CII)",
   zugferd: "ZUGFeRD 2.x (CII)",
   facturx: "Factur-X 1.0 (CII)",
-  ksef: "KSeF FA(2) · Poland",
+  ksef: "KSeF FA(2)/FA(3) · Poland",
   facturae: "Facturae 3.2.x · Spain",
   verifactu: "Veri*factu RegistroAlta · Spain",
 };
@@ -280,9 +280,9 @@ function detectKsef(xml: string, base: Partial<LocalDetection>, signals: string[
   if (compact === "FA(2)" || namespace.includes("2023/06/29/12648")) {
     confidence = "high";
     syntax = "KSeF FA(2)";
-  } else if (compact === "FA(3)") {
+  } else if (compact === "FA(3)" || namespace.includes("2025/06/25/13775")) {
+    confidence = "high";
     syntax = "KSeF FA(3)";
-    notes.push("FA(3) structure detected; the validator implements FA(2) header rules, so KSEF-HDR-01 may fire.");
   }
   return result("ksef", { ...base, syntax, specification_id: formCode, confidence, signals, notes });
 }

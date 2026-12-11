@@ -257,8 +257,6 @@ test("version and names match package.json and server.json", () => {
   const manifest = read("server.json");
   assert.equal(pkg.version, VERSION);
   assert.equal(manifest.version, VERSION);
-  assert.equal(manifest.packages[0].version, VERSION);
-  assert.equal(manifest.packages[0].identifier, pkg.name);
   assert.equal(manifest.name, pkg.mcpName);
   assert.equal(manifest.name, "io.github.velagridlabs/eu-einvoice-mcp");
   assert.equal(pkg.bin["eu-einvoice-mcp"], "./dist/index.js");

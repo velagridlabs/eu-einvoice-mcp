@@ -18,7 +18,7 @@ of each national authority or tax advice. Test invoices with your receiving plat
 | `xrechnung`   | XRechnung 3.0 (UBL or CII) | Germany: B2G, and the B2B e-invoice mandate (receipt since 2025) |
 | `zugferd`     | ZUGFeRD 2.x (CII, hybrid PDF/A-3) | Germany: B2B mandate (EN 16931 profile and above) |
 | `facturx`     | Factur-X 1.0 (CII, hybrid PDF/A-3) | France: B2B e-invoicing reform from Sep 2026, Chorus Pro |
-| `ksef`        | KSeF FA(2) | Poland: Krajowy System e-Faktur |
+| `ksef`        | KSeF FA(2) and FA(3) | Poland: Krajowy System e-Faktur |
 | `facturae`    | Facturae 3.2.x | Spain: B2G via FACe |
 | `verifactu`   | Veri\*factu RegistroAlta | Spain: AEAT invoicing-system records |
 
@@ -28,7 +28,8 @@ Browse the full catalog at <https://einvoice.velagridlabs.com/rules>.
 
 ## Quickstart
 
-Requires Node.js 20 or newer. These snippets install straight from GitHub.
+Requires Node.js 20 or newer. The package is not on the npm registry: these snippets install straight
+from this GitHub repository.
 
 ### Claude Code
 
@@ -166,7 +167,7 @@ DE → `zugferd`, otherwise `en16931-cii`. The returned `profile_key` can be pas
 `validate_einvoice_xml`.
 
 ```text
-## Detected: KSeF FA(2) · Poland (ksef) · confidence high
+## Detected: KSeF FA(2)/FA(3) · Poland (ksef) · confidence high
 Syntax: KSeF FA(2) · Document: Faktura
 
 Signals:

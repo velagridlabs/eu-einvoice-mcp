@@ -43,7 +43,7 @@ export const PROFILE_SCOPES: Record<ProfileKey, string> = {
   xrechnung: "XRechnung",
   zugferd: "ZUGFeRD",
   facturx: "Factur-X",
-  ksef: "KSeF FA(2)",
+  ksef: "KSeF FA(2)/FA(3)",
   facturae: "Facturae",
   verifactu: "Veri*factu",
 };

@@ -89,7 +89,7 @@ try {
 
   const search = await call("explain_einvoice_rule", { profile: "ksef", severity: "error", query: "NIP", limit: 5 });
   assert.ok(search.rules.length >= 1 && search.rules.length <= 5);
-  assert.ok(search.rules.every((item) => item.severity === "error" && item.scopes.includes("KSeF FA(2)")));
+  assert.ok(search.rules.every((item) => item.severity === "error" && item.scopes.includes("KSeF FA(2)/FA(3)")));
 
   const family = await call("explain_einvoice_rule", { rule_id: "KSEF-*" });
   assert.ok(family.rules.length >= 1 && family.rules.every((item) => item.id.startsWith("KSEF-")));

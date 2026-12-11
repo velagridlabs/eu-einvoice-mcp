@@ -81,7 +81,7 @@ const rule = (id: string, severity: string, cluster: string, scopes: string[], t
   url: `/rules/${id}`,
 });
 
-const ALL = ["EN 16931", "XRechnung", "ZUGFeRD", "Factur-X", "KSeF FA(2)", "Facturae", "Veri*factu"];
+const ALL = ["EN 16931", "XRechnung", "ZUGFeRD", "Factur-X", "KSeF FA(2)/FA(3)", "Facturae", "Veri*factu"];
 const EN = ["EN 16931", "XRechnung", "ZUGFeRD", "Factur-X"];
 
 export function catalogFixture() {
@@ -94,8 +94,8 @@ export function catalogFixture() {
       rule("IBAN-MOD97", "error", "identifiers", ALL, "IBAN must pass the ISO 13616 mod-97 checksum", "Re-copy the IBAN.", "BT-84"),
       rule("XR-LEITWEG-01", "warning", "national", ["XRechnung"], "Buyer reference should be a valid Leitweg-ID", "Use the Leitweg-ID.", "BT-10"),
       rule("FX-BT10-01", "error", "national", ["Factur-X"], "Buyer reference (BT-10) required for PDP routing", "Add ram:BuyerReference.", "BT-10"),
-      rule("KSEF-NIP-01", "error", "national", ["KSeF FA(2)"], "Seller NIP must pass the mod-11 checksum", "Copy the NIP from GUS."),
-      rule("KSEF-SUM-01", "error", "national", ["KSeF FA(2)"], "P_15 gross total must match", "Recompute P_15."),
+      rule("KSEF-NIP-01", "error", "national", ["KSeF FA(2)/FA(3)"], "Seller NIP must pass the mod-11 checksum", "Copy the NIP from GUS."),
+      rule("KSEF-SUM-01", "error", "national", ["KSeF FA(2)/FA(3)"], "P_15 gross total must match", "Recompute P_15."),
       rule("VF-HASH-01", "warning", "national", ["Veri*factu"], "Huella must be 64 hex characters", "Compute SHA-256."),
     ],
   };

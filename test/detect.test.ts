@@ -17,7 +17,7 @@ const cases: [string, string, string | null, string][] = [
   ["CII EN 16931, German seller", fx.CII_EN16931_DE, "zugferd", "medium"],
   ["ZUGFeRD 1.0", fx.ZUGFERD_1, "zugferd", "low"],
   ["KSeF FA(2) with BOM", fx.KSEF_FA2, "ksef", "high"],
-  ["KSeF FA(3)", fx.KSEF_FA3, "ksef", "medium"],
+  ["KSeF FA(3)", fx.KSEF_FA3, "ksef", "high"],
   ["Facturae 3.2.2", fx.FACTURAE_322, "facturae", "high"],
   ["Veri*factu RegistroAlta", fx.VERIFACTU_ALTA, "verifactu", "high"],
   ["Veri*factu without namespace", fx.VERIFACTU_PLAIN, "verifactu", "medium"],
@@ -58,6 +58,8 @@ test("reports syntax, root element and specification ID signals", () => {
   assert.ok(minimum.notes.some((n) => n.includes("does not satisfy")));
 
   assert.equal(detectProfile(fx.KSEF_FA2).syntax, "KSeF FA(2)");
+  assert.equal(detectProfile(fx.KSEF_FA3).syntax, "KSeF FA(3)");
+  assert.deepEqual(detectProfile(fx.KSEF_FA3).notes, []);
   assert.equal(detectProfile(fx.KSEF_FA2).mandate?.country, "PL");
   assert.equal(detectProfile(fx.FACTURAE_322).syntax, "Facturae 3.2.2");
   assert.equal(detectProfile(fx.VERIFACTU_ALTA).specification_id, "1.0");
