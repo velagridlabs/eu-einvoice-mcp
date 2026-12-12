@@ -30,8 +30,8 @@ Browse the full catalog at <https://einvoice.velagridlabs.com/rules>.
 
 ## Quickstart
 
-Requires Node.js 20 or newer. The package is not on the npm registry: these snippets install straight
-from this GitHub repository.
+The package is not on the npm registry: the `npx` snippets install straight from this GitHub
+repository and require Node.js 20 or newer. To run without Node.js, use the [Docker image](#docker).
 
 ### Claude Code
 
@@ -82,13 +82,27 @@ Then use `"command": "node"` with `"args": ["/absolute/path/to/eu-einvoice-mcp/d
 
 ### Docker
 
+The image is published to the GitHub Container Registry and runs the server as the unprivileged
+`node` user (uid 1000).
+
 ```bash
-docker build -t eu-einvoice-mcp .
-docker run -i --rm eu-einvoice-mcp
+claude mcp add eu-einvoice -- docker run -i --rm ghcr.io/velagridlabs/eu-einvoice-mcp:1.0.0
 ```
 
-Use `"command": "docker"` with `"args": ["run", "-i", "--rm", "eu-einvoice-mcp"]`. The image runs
-as the unprivileged `node` user (uid 1000).
+For Claude Desktop and Cursor:
+
+```json
+{
+  "mcpServers": {
+    "eu-einvoice": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/velagridlabs/eu-einvoice-mcp:1.0.0"]
+    }
+  }
+}
+```
+
+To set a [configuration variable](#configuration), add `"-e", "NAME=value"` before the image name.
 
 ## Example prompts
 
@@ -227,6 +241,7 @@ npm install        # also builds dist/
 npm run typecheck
 npm test           # offline unit tests (mocked HTTP + local servers)
 npm run test:live  # builds, then drives the server over MCP stdio against the live API
+npm run test:docker  # builds the image and checks it over `docker run -i`
 ```
 
 ## Glama MCP directory

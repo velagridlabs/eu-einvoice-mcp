@@ -8,5 +8,34 @@
   "repository": {
     "url": "https://github.com/velagridlabs/eu-einvoice-mcp",
     "source": "github"
-  }
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/velagridlabs/eu-einvoice-mcp:1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "EINVOICE_API_BASE_URL",
+          "description": "API base URL. https only, unless EINVOICE_ALLOW_LOCAL_HTTP is set for local testing.",
+          "default": "https://einvoice.velagridlabs.com/api/v1",
+          "isRequired": false
+        },
+        {
+          "name": "EINVOICE_API_KEY",
+          "description": "Optional API key, sent as the X-API-Key header.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "EINVOICE_TIMEOUT_MS",
+          "description": "Request timeout in milliseconds (1000-60000).",
+          "default": "15000",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
 }
