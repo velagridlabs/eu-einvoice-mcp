@@ -1,5 +1,7 @@
 # eu-einvoice-mcp
 
+[![eu-einvoice-mcp MCP server](https://glama.ai/mcp/servers/velagridlabs/eu-einvoice-mcp/badges/score.svg)](https://glama.ai/mcp/servers/velagridlabs/eu-einvoice-mcp)
+
 > **Public Beta:** Verify critical outputs independently while active hardening is underway.
 
 Open-source MCP server for EuroInvoice Shield by VelaGrid Labs (<https://einvoice.velagridlabs.com>).
@@ -226,6 +228,13 @@ npm run typecheck
 npm test           # offline unit tests (mocked HTTP + local servers)
 npm run test:live  # builds, then drives the server over MCP stdio against the live API
 ```
+
+## Glama MCP directory
+
+You can look at `eu-einvoice-mcp` on [Glama](https://glama.ai/mcp/servers/velagridlabs/eu-einvoice-mcp) before installing it:
+
+- Browse the three tools (`validate_einvoice_xml`, `detect_einvoice_profile`, `explain_einvoice_rule`) and the quality score
+- Test the server online with the [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Links
 
