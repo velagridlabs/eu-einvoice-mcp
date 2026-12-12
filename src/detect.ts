@@ -80,13 +80,13 @@ export const MANDATES: Record<ProfileKey, MandateContext> = {
     country: "ES",
     programme: "Facturae 3.2.x · Spanish B2G via FACe",
     summary:
-      "Mandatory format for invoices to Spanish public administrations (FACe) and the reference format for the planned B2B mandate under the Crea y Crece law.",
+      "Mandatory format for invoices to Spanish public administrations (FACe). Also one of the formats accepted for B2B e-invoicing under RD 238/2026, mandatory from 6 Oct 2027 for turnover above EUR 8 million and from 6 Oct 2028 for everyone else.",
   },
   verifactu: {
     country: "ES",
     programme: "Veri*factu · AEAT invoicing-system records (RD 1007/2023)",
     summary:
-      "Invoicing software must produce chained, hashed RegistroAlta records and may send them to AEAT; obligations apply from 2027.",
+      "Invoicing software must produce chained, hashed RegistroAlta records and may send them to AEAT. Taxpayers in scope must have compliant software before 6 Oct 2028, a date set by Real Decreto-ley 43/2026 and subject to a vote in Congress.",
   },
 };
 

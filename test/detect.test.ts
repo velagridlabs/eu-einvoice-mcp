@@ -85,3 +85,10 @@ test("detection is fast on a 1 MB document", () => {
   assert.equal(detectProfile(xml).profile_key, "facturx");
   assert.ok(performance.now() - started < 500);
 });
+
+test("Spanish mandate summaries state the dates in force since RDL 43/2026 and Orden HAC/1028/2026", () => {
+  assert.match(MANDATES.verifactu.summary, /before 6 Oct 2028/);
+  assert.doesNotMatch(MANDATES.verifactu.summary, /from 2027/);
+  assert.match(MANDATES.facturae.summary, /6 Oct 2027 for turnover above EUR 8 million and from 6 Oct 2028/);
+  assert.doesNotMatch(MANDATES.facturae.summary, /planned/);
+});
