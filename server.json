@@ -3,7 +3,7 @@
   "name": "io.github.velagridlabs/eu-einvoice-mcp",
   "title": "EU e-Invoice Validator",
   "description": "Validate EU e-invoices: EN 16931, XRechnung, ZUGFeRD, Factur-X, KSeF FA(2)/(3), Facturae, Veri*factu",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://einvoice.velagridlabs.com",
   "repository": {
     "url": "https://github.com/velagridlabs/eu-einvoice-mcp",
@@ -12,7 +12,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/velagridlabs/eu-einvoice-mcp:1.0.0",
+      "identifier": "ghcr.io/velagridlabs/eu-einvoice-mcp:1.0.1",
       "transport": {
         "type": "stdio"
       },

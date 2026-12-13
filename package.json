@@ -1,6 +1,6 @@
 {
   "name": "eu-einvoice-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mcpName": "io.github.velagridlabs/eu-einvoice-mcp",
   "description": "MCP server for EU e-invoice validation: EN 16931 UBL/CII, XRechnung, ZUGFeRD, Factur-X, KSeF FA(2) and FA(3), Facturae and Veri*factu.",
   "keywords": [

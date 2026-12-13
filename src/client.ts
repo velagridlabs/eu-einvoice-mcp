@@ -1,6 +1,6 @@
 /** HTTP client for the VelaGrid EU e-invoice validator REST API (`/api/v1/*`). */
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 export const USER_AGENT = `eu-einvoice-mcp/${VERSION} (+https://github.com/velagridlabs/eu-einvoice-mcp)`;
 export const DEFAULT_BASE_URL = "https://einvoice.velagridlabs.com/api/v1";
 export const WEB_URL = "https://einvoice.velagridlabs.com";

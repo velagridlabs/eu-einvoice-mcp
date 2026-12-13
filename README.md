@@ -86,7 +86,7 @@ The image is published to the GitHub Container Registry and runs the server as t
 `node` user (uid 1000).
 
 ```bash
-claude mcp add eu-einvoice -- docker run -i --rm ghcr.io/velagridlabs/eu-einvoice-mcp:1.0.0
+claude mcp add eu-einvoice -- docker run -i --rm ghcr.io/velagridlabs/eu-einvoice-mcp:1.0.1
 ```
 
 For Claude Desktop and Cursor:
@@ -96,7 +96,7 @@ For Claude Desktop and Cursor:
   "mcpServers": {
     "eu-einvoice": {
       "command": "docker",
-      "args": ["run", "-i", "--rm", "ghcr.io/velagridlabs/eu-einvoice-mcp:1.0.0"]
+      "args": ["run", "-i", "--rm", "ghcr.io/velagridlabs/eu-einvoice-mcp:1.0.1"]
     }
   }
 }
